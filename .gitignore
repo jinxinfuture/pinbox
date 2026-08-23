@@ -1,7 +1,7 @@
 node_modules/
-dist/
+.idea/
 *.db
-*.db-journal
-.DS_Store
+*.db-shm
+*.db-wal
 .env
-coverage/
+.DS_Store

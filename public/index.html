@@ -289,7 +289,7 @@
           body: JSON.stringify(body),
         })
         cancelEdit()
-        await loadBookmarks()
+        await Promise.all([loadBookmarks(), loadTags(), loadCollections()])
       })
 
       $('addCollection').addEventListener('click', async () => {
@@ -334,7 +334,7 @@
           headers: { 'Content-Type': 'application/json' },
           body: JSON.stringify({ ids }),
         })
-        if (res.ok) await loadBookmarks()
+        if (res.ok) await Promise.all([loadBookmarks(), loadTags(), loadCollections()])
       })
       $('cancelEdit').addEventListener('click', cancelEdit)
 
