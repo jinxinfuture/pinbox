@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="zh">
+  <head>
+    <meta charset="utf-8" />
+    <style>
+      body { font-family: system-ui, sans-serif; width: 280px; padding: 12px; box-sizing: border-box; }
+      h3 { margin: 0 0 8px; font-size: 15px; }
+      label { display: block; margin: 8px 0 2px; font-size: 12px; color: #444; }
+      input { width: 100%; box-sizing: border-box; padding: 6px; border: 1px solid #ccc; border-radius: 6px; }
+      button { margin-top: 10px; width: 100%; padding: 8px; border: 0; border-radius: 6px; background: #2a7; color: #fff; cursor: pointer; }
+      button.secondary { background: #456; }
+      hr { border: 0; border-top: 1px solid #eee; margin: 12px 0; }
+      #msg { margin-top: 8px; font-size: 12px; color: #2a7; min-height: 14px; }
+    </style>
+  </head>
+  <body>
+    <h3>Pinbox Saver</h3>
+    <label>后端端口</label>
+    <input id="port" type="number" value="3000" />
+    <label>Token（可选，未开鉴权留空）</label>
+    <input id="token" type="text" placeholder="留空表示未开启鉴权" />
+    <button id="save">保存设置</button>
+    <hr />
+    <button id="saveCurrent" class="secondary">保存当前页到 Pinbox</button>
+    <div id="msg"></div>
+    <script type="module" src="popup.js"></script>
+  </body>
+</html>

@@ -27,6 +27,14 @@ export function createApp(options: { token?: string; dbPath?: string } = {}): ex
   const app = express()
   app.use(express.json())
   app.use(express.static(join(__dirname, '..', 'public')))
+  // 允许跨域：让书签小工具(bookmarklet)/浏览器扩展从任意页面调用 /api
+  app.use((req, res, next) => {
+    res.header('Access-Control-Allow-Origin', '*')
+    res.header('Access-Control-Allow-Methods', 'GET,POST,PUT,DELETE,OPTIONS')
+    res.header('Access-Control-Allow-Headers', 'Content-Type, Authorization, X-Pinbox-Token')
+    if (req.method === 'OPTIONS') return res.sendStatus(204)
+    next()
+  })
   // /api/* 鉴权；/health 与静态资源不受影响
   app.use('/api', authMiddleware(options.token ?? process.env.PINBOX_TOKEN))
 
